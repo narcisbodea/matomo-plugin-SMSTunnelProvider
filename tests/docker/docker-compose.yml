@@ -1,0 +1,47 @@
+# A throwaway Matomo for this plugin's end-to-end test (tests/e2e/run.sh starts and removes it).
+# Official images only. No network is created: "db" sits on Docker's default bridge and the other
+# services share its network namespace, so they reach each other on 127.0.0.1. The stand-in for the
+# SMSTunnel API is 127.0.0.1:8080 in there. Published on the host's 127.0.0.1 only.
+#
+# @author NARBOWEB SRL <support@smstunnel.io>
+name: smst-matomo
+
+services:
+  db:
+    image: mariadb:11
+    network_mode: bridge
+    environment:
+      MARIADB_ROOT_PASSWORD: local-test-only
+      MARIADB_DATABASE: matomo
+      MARIADB_USER: matomo
+      MARIADB_PASSWORD: local-test-only
+    tmpfs:
+      - /var/lib/mysql:size=1g
+    ports:
+      - '127.0.0.1:${MATOMO_PORT:-18931}:80'
+      - '127.0.0.1:${MOCK_PORT:-18932}:8080'
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  mock:
+    image: node:22-alpine
+    network_mode: 'service:db'
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ['node', '/mock/server.mjs', '--host', '0.0.0.0', '--port', '8080']
+    volumes:
+      - ../mock-api:/mock:ro
+
+  matomo:
+    image: ${MATOMO_IMAGE:-matomo:latest}
+    network_mode: 'service:db'
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../..:/plugin-src:ro
+      - ../e2e:/e2e:ro

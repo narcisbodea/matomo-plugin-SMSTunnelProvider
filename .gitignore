@@ -1,0 +1,6 @@
+/tests/e2e/results/
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db

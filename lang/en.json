@@ -1,0 +1,19 @@
+{
+    "SMSTunnelProvider": {
+        "Description": "%1$sSMSTunnel%2$s sends your SMS reports and alerts from your own Android phone, with your own number: the phone's SIM sends each text, so there are no SMS credits to buy.",
+        "DescriptionStepApp": "Install the %1$sSMSTunnel app from Google Play%2$s on the phone that should send the texts, and sign in.",
+        "DescriptionStepKey": "In your %1$sSMSTunnel dashboard%2$s, open Apps, add an app and copy its API key.",
+        "DescriptionStepPaste": "Paste the key into the API Key field and save.",
+        "DescriptionOffline": "If the phone is offline, texts wait in your SMSTunnel account and go out when it is back online.",
+        "DescriptionNotAffiliated": "SMSTunnel is a separate service and is not affiliated with Matomo.",
+        "ErrorNoKey": "Enter your SMSTunnel API key.",
+        "ErrorBadKey": "SMSTunnel did not accept this API key. Copy it again from your SMSTunnel dashboard (Apps).",
+        "ErrorKeyCannotSend": "This SMSTunnel API key is not allowed to send texts. Use a key that can send.",
+        "ErrorRefused": "SMSTunnel refused the text: %1$s",
+        "ErrorNoAnswer": "SMSTunnel could not be reached, or did not answer in time (%1$s). The text may or may not have been accepted, so it was not sent again.",
+        "ErrorUnexpected": "SMSTunnel answered with an error (HTTP %1$s). The text was not sent again.",
+        "NoCredits": "No credits needed: texts go out from your own phone and number.",
+        "LeftToday": "No credits needed: texts go out from your own phone and number. Left today on your SMSTunnel plan: %1$s.",
+        "Unlimited": "unlimited"
+    }
+}

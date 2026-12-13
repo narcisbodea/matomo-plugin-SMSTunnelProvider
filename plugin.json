@@ -1,0 +1,27 @@
+{
+    "name": "SMSTunnelProvider",
+    "description": "Sends the text messages of Mobile Messaging (SMS reports, alerts) with SMSTunnel: from your own Android phone and your own number.",
+    "version": "1.0.0",
+    "require": {
+        "matomo": ">=5.0.0,<7.0.0-b1",
+        "php": ">=7.2.5"
+    },
+    "authors": [
+        {
+            "name": "NARBOWEB SRL",
+            "email": "support@smstunnel.io",
+            "homepage": "https://smstunnel.io"
+        }
+    ],
+    "support": {
+        "email": "support@smstunnel.io",
+        "docs": "https://smstunnel.io/docs/"
+    },
+    "homepage": "https://smstunnel.io",
+    "license": "GPL-3.0+",
+    "keywords": ["sms", "text-message", "mobile-messaging", "sms-provider", "reports", "alerts", "android"],
+    "category": "integration",
+    "archive": {
+        "exclude": ["/tests"]
+    }
+}
